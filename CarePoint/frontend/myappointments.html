@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appointments – CarePoint Hospital</title>
+  <link rel="stylesheet" href="myappointments.css">
+  <script src="common.js" defer></script>
+   <script src="myappointments.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">+ CarePoint Hospital</a>
+      <h1>Hello, <span id="patient_name"></span> 👋</h1>
+      <p class="muted">Your booked, past and cancelled appointments.</p>
+    </div>
+    <div class="topbar-right">
+      <a href="doctors.html" class="btn btn-primary">Book new</a>
+      <button id="theme_toggle" class="btn btn-ghost">🌙 Dark</button>
+      <button id="logout_btn" class="btn btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat-card"><span class="stat-number" id="s_booked">0</span><span class="stat-label">Upcoming</span></div>
+      <div class="stat-card"><span class="stat-number" id="s_done">0</span><span class="stat-label">Completed</span></div>
+      <div class="stat-card"><span class="stat-number" id="s_cancelled">0</span><span class="stat-label">Cancelled</span></div>
+    </div>
+    <div id="appt_list" class="appointment-list"></div>
+  </main>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireUser('patient'); if (!user) return;
+      $('#patient_name').textContent = user.name;
+      const box = $('#appt_list');
+
+      function draw() {
+        const list = load('appointments', []).filter(a => a.patientEmail === user.email)
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+        ['booked', 'done', 'cancelled'].forEach(s => $('#s_' + s).textContent = list.filter(a => a.status === s).length);
+
+        box.innerHTML = list.length ? list.map(a => `
+          <div class="appt ${a.status}">
+            <div><div class="appt-time">${a.time}</div><div class="appt-date">${a.date}</div></div>
+            <div>
+              <div class="appt-name">Dr. ${a.doctorName}<span class="badge ${a.status}">${a.status}</span></div>
+              <div class="appt-info">${a.reason || 'No reason given'}</div>
+              ${a.note ? `<div class="appt-info">Message from the doctor: ${a.note}</div>` : ''}
+            </div>
+            <div class="appt-actions">
+              ${a.status === 'booked' ? `<button class="btn btn-ghost btn-small" data-id="${a.id}">Cancel</button>` : ''}
+            </div>
+          </div>`).join('')
+          : '<div class="empty">No appointments yet. <a href="doctors.html">Find a doctor</a> to book your first one.</div>';
+      }
+
+      box.onclick = e => {
+        const id = e.target.dataset.id; if (!id) return;
+        const all = load('appointments', []);
+        all.find(a => a.id == id).status = 'cancelled';
+        save('appointments', all);
+        toast('Appointment cancelled');
+        draw();
+      };
+      draw();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in – CarePoint Hospital</title>
+  <link rel="stylesheet" href="login.css">
+  <script src="common.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <div class="auth-wrap">
+    <form class="card auth-box" id="login_form">
+      <a href="index.html" class="brand">+ CarePoint Hospital</a>
+      <h1>Welcome back</h1>
+      <p class="muted">Log in to book or manage appointments.</p>
+
+      <label class="field-label" for="role">I am a</label>
+      <select id="role">
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+      </select>
+
+      <div id="patient_fields">
+        <label class="field-label" for="name">Full name</label>
+        <input type="text" id="name" placeholder="Your full name">
+      </div>
+      <div id="doctor_fields" hidden>
+        <label class="field-label" for="doctor_pick">Doctor</label>
+        <select id="doctor_pick"></select>
+      </div>
+
+      <label class="field-label" for="email">Email</label>
+      <input type="email" id="email" required placeholder="you@example.com">
+
+      <label class="field-label" for="password">Password</label>
+      <input type="password" id="password" required minlength="6">
+
+      <button type="submit" class="btn btn-primary">Log in</button>
+      <button type="button" id="theme_toggle" class="btn btn-ghost">🌙 Dark</button>
+    </form>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const role = $('#role'), pick = $('#doctor_pick'), doctors = load('doctors', []);
+      doctors.forEach(d => pick.add(new Option('Dr. ' + d.name + ' – ' + d.specialty, d.id)));
+
+      role.onchange = () => {
+        const isDoc = role.value === 'doctor';
+        $('#doctor_fields').hidden = !isDoc;
+        $('#patient_fields').hidden = isDoc;
+        $('#name').required = !isDoc;
+      };
+      role.onchange();
+
+      /* Front-end demo only: no real password check (that comes with the back-end phase). */
+      $('#login_form').onsubmit = e => {
+        e.preventDefault();
+        const email = $('#email').value.trim();
+        if (role.value === 'doctor') {
+          const d = doctors.find(x => x.id == pick.value);
+          save('user', { role: 'doctor', name: d.name, email, doctorId: d.id });
+          location.href = 'doctor-dashboard.html';
+        } else {
+          save('user', { role: 'patient', name: $('#name').value.trim(), email });
+          location.href = 'doctors.html';
+        }
+      };
+    });
+  </script>
+</body>
+</html>

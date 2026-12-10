@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register – CarePoint Hospital</title>
+
+    <link rel="stylesheet" href="register.css">
+
+    <script src="common.js" defer></script>
+    <script src="register.js" defer></script>
+</head>
+
+<body>
+
+    <div class="auth-wrap">
+
+        <form class="card auth-box" id="register_form">
+
+            <a href="index.html" class="brand">
+                + CarePoint Hospital
+            </a>
+
+            <h1>Create Account</h1>
+
+            <p class="muted">
+                Join CarePoint Hospital and manage your appointments.
+            </p>
+
+            <!-- Full Name -->
+            <label class="field-label" for="name">
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <!-- Email -->
+            <label class="field-label" for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <!-- Phone -->
+            <label class="field-label" for="phone">
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter your phone number"
+                required
+            >
+
+            <!-- Password -->
+            <label class="field-label" for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                minlength="6"
+                required
+            >
+
+            <!-- Confirm Password -->
+            <label class="field-label" for="confirm_password">
+                Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="confirm_password"
+                placeholder="Confirm your password"
+                minlength="6"
+                required
+            >
+
+            <!-- Register Button -->
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+            <!-- Theme Button -->
+            <button
+                type="button"
+                id="theme_toggle"
+                class="btn btn-ghost"
+            >
+                🌙 Dark
+            </button>
+
+            <p class="muted">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
+
+        </form>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+</body>
+</html>

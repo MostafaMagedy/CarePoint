@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="doctor-dashboard.css">
+  <script src="doctor-dashboard.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">+ CarePoint Hospital</a>
+      <h1>Hello, Doctor <span id="doctor_name"></span> 👋</h1>
+      <p id="today_date" class="muted"></p>
+    </div>
+    <div class="topbar-right">
+      <button id="theme_toggle" class="btn btn-ghost">🌙 Dark</button>
+      <button id="logout_btn" class="btn btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <!-- ============ TABS ============ -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="appointments">My Patients</button>
+    <button class="tab" data-tab="availability">Availability</button>
+    <button class="tab" data-tab="apology">Day Off / Apology</button>
+    <button class="tab" data-tab="profile">My Profile</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ 1. MY PATIENTS ============ -->
+    <section id="appointments" class="panel active">
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="stat_today">0</span>
+          <span class="stat-label">Patients today</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat_upcoming">0</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat_done">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat_cancelled">0</span>
+          <span class="stat-label">Cancelled</span>
+        </div>
+      </div>
+
+      <div class="next-patient" id="next_patient"></div>
+
+      <div class="toolbar">
+        <select id="filter_select">
+          <option value="today">Today</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="past">Past</option>
+          <option value="all">All</option>
+        </select>
+        <input type="search" id="search_input" placeholder="Search patient name...">
+      </div>
+
+      <div id="appointment_list" class="appointment-list"></div>
+    </section>
+
+    <!-- ============ 2. AVAILABILITY ============ -->
+    <section id="availability" class="panel">
+      <div class="card">
+        <h2>When are you available?</h2>
+        <p class="muted">Patients can only book inside these hours.</p>
+
+        <form id="availability_form">
+          <label class="field-label">Working days</label>
+          <div class="days" id="days_box">
+            <!-- value = JavaScript day number (0 = Sunday ... 6 = Saturday) -->
+            <label><input type="checkbox" value="6"> Sat</label>
+            <label><input type="checkbox" value="0"> Sun</label>
+            <label><input type="checkbox" value="1"> Mon</label>
+            <label><input type="checkbox" value="2"> Tue</label>
+            <label><input type="checkbox" value="3"> Wed</label>
+            <label><input type="checkbox" value="4"> Thu</label>
+            <label><input type="checkbox" value="5"> Fri</label>
+          </div>
+
+          <div class="row">
+            <div>
+              <label class="field-label" for="start_time">From</label>
+              <input type="time" id="start_time" required>
+            </div>
+            <div>
+              <label class="field-label" for="end_time">To</label>
+              <input type="time" id="end_time" required>
+            </div>
+            <div>
+              <label class="field-label" for="slot_minutes">Each appointment</label>
+              <select id="slot_minutes">
+                <option value="15">15 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30" selected>30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save availability</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Slots patients will see</h2>
+        <div id="slots_preview" class="slots"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. DAY OFF / APOLOGY ============ -->
+    <section id="apology" class="panel">
+      <div class="card">
+        <h2>Can't come on a day?</h2>
+        <p class="muted">Pick the day and write a short apology. Every patient booked that day will be cancelled and will see your message.</p>
+
+        <form id="apology_form">
+          <label class="field-label" for="apology_date">Date</label>
+          <input type="date" id="apology_date" required>
+
+          <label class="field-label" for="apology_reason">Message to patients</label>
+          <textarea id="apology_reason" rows="3" required
+            placeholder="Sorry, I have an emergency surgery. Please book another day."></textarea>
+
+          <button type="submit" class="btn btn-danger">Send apology</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>My days off</h2>
+        <ul id="dayoff_list" class="dayoff-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROFILE ============ -->
+    <section id="profile" class="panel">
+      <div class="card">
+        <h2>My profile</h2>
+        <p class="muted">This is what patients see when they choose a doctor.</p>
+
+        <form id="profile_form">
+          <div class="row">
+            <div>
+              <label class="field-label" for="p_name">Name</label>
+              <input type="text" id="p_name" required>
+            </div>
+            <div>
+              <label class="field-label" for="p_specialty">Specialty</label>
+              <select id="p_specialty">
+                <option>General Practice</option>
+                <option>Cardiology</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+                <option>Orthopedics</option>
+                <option>Neurology</option>
+                <option>Dentistry</option>
+                <option>Ophthalmology</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="field-label" for="p_fee">Consultation fee (EGP)</label>
+              <input type="number" id="p_fee" min="0">
+            </div>
+            <div>
+              <label class="field-label" for="p_phone">Phone</label>
+              <input type="tel" id="p_phone">
+            </div>
+          </div>
+          <label class="field-label" for="p_bio">About me</label>
+          <textarea id="p_bio" rows="3"></textarea>
+
+          <button type="submit" class="btn btn-primary">Save profile</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- small pop-up message at the bottom -->
+  <div id="toast" class="toast"></div>
+
+</body>
+</html>

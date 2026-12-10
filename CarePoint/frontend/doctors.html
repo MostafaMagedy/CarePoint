@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Doctor – CarePoint Hospital</title>
+  <link rel="stylesheet" href="doctors.css">
+  <script src="common.js" defer></script>
+  <script src="doctors.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">+ CarePoint Hospital</a>
+      <h1>Find a doctor</h1>
+      <p class="muted">Choose a doctor and book your appointment.</p>
+    </div>
+    <div class="topbar-right">
+      <a href="myappointments.html" class="btn btn-ghost">My appointments</a>
+      <button id="theme_toggle" class="btn btn-ghost" type="button">🌙 Dark</button>
+      <button id="logout_btn" class="btn btn-ghost" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar" style="margin-top:24px">
+      <select id="spec_filter"><option value="">All specialties</option></select>
+      <input type="search" id="search_input" placeholder="Search doctor name...">
+    </div>
+
+    <div id="doctor_grid" class="doctor-grid"></div>
+  </main>
+</body>
+</html>
